@@ -116,7 +116,7 @@ class FamilyController extends Controller
         }
 
         $family = Family::find($familyId);
-        if ($family->created_by !== $user->id) {
+        if ($family->created_by != $user->id) {
             return back()->withErrors(['error' => 'Apenas o administrador pode gerar convites.']);
         }
 
@@ -146,7 +146,7 @@ class FamilyController extends Controller
         $family = Family::find($familyId);
 
         // Only the creator or the person themselves can remove
-        if ($family->created_by !== $user->id && $user->id !== $userToRemove->id) {
+        if ($family->created_by != $user->id && $user->id != $userToRemove->id) {
             return back()->withErrors(['error' => 'Você não tem permissão para remover este membro.']);
         }
 

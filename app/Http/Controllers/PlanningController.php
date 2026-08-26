@@ -184,9 +184,9 @@ class PlanningController extends Controller
         $userId = auth()->id();
 
         if ($profileType === 'family') {
-            if ($model->family_id !== $familyId) abort(403);
+            if ($model->family_id != $familyId) abort(403);
         } else {
-            if ($model->user_id !== $userId || $model->family_id !== null) abort(403);
+            if ($model->user_id != $userId || $model->family_id !== null) abort(403);
         }
     }
 }

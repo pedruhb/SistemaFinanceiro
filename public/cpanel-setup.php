@@ -11,20 +11,30 @@ $output = "";
 try {
     require __DIR__.'/../vendor/autoload.php';
     $app = require_once __DIR__.'/../bootstrap/app.php';
-    $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
-
+    
+    // Configura o banco e a aplicação para forçar a leitura do .env
+    $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+    
+    // Executa os comandos via Facade Artisan para garantir o carregamento completo do framework
     $commands = [
-        'optimize:clear',
-        'storage:link',
-        'migrate --force'
+        'config:clear' => [], // Limpa configurações antigas primeiro
+        'migrate' => ['--force' => true], // Cria as tabelas ANTES de tentar limpar o cache
+        'optimize:clear' => [],
+        'cache:clear' => [],
+        'storage:link' => []
     ];
 
-    foreach ($commands as $command) {
-        $kernel->call($command);
-        $output .= "Comando 'php artisan {$command}' executado:\n" . $kernel->output() . "\n";
+    foreach ($commands as $command => $parameters) {
+        try {
+            \Illuminate\Support\Facades\Artisan::call($command, $parameters);
+            $output .= "Comando 'php artisan {$command}' executado com sucesso:\n" . \Illuminate\Support\Facades\Artisan::output() . "\n";
+        } catch (\Exception $e) {
+            $output .= "Aviso ignorado no comando '{$command}' (provavelmente a tabela ainda não existia): " . $e->getMessage() . "\n";
+        }
     }
 } catch (\Exception $e) {
-    $output .= "Erro: " . $e->getMessage();
+    $output .= "Erro Crítico: " . $e->getMessage() . "\n";
+    $output .= "Stack Trace: " . $e->getTraceAsString() . "\n";
 }
 
 echo "<h2>Setup cPanel - Sistema Financeiro</h2>";

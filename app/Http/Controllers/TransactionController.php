@@ -280,9 +280,9 @@ class TransactionController extends Controller
         $familyId = session('active_family_id');
 
         if ($profileType === 'family') {
-            if ($transaction->family_id !== $familyId) abort(403);
+            if ($transaction->family_id != $familyId) abort(403);
         } else {
-            if ($transaction->user_id !== $user->id || $transaction->family_id !== null) abort(403);
+            if ($transaction->user_id != $user->id || $transaction->family_id !== null) abort(403);
         }
 
         $request->validate([
@@ -317,9 +317,9 @@ class TransactionController extends Controller
         $familyId = session('active_family_id');
 
         if ($profileType === 'family') {
-            if ($transaction->family_id !== $familyId) abort(403);
+            if ($transaction->family_id != $familyId) abort(403);
         } else {
-            if ($transaction->user_id !== $user->id || $transaction->family_id !== null) abort(403);
+            if ($transaction->user_id != $user->id || $transaction->family_id !== null) abort(403);
         }
 
         $transaction->delete();
