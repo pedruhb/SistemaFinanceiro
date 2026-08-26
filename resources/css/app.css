@@ -1,0 +1,35 @@
+@layer tailwind-base, primevue, tailwind-utilities;
+
+@layer tailwind-base {
+  @tailwind base;
+}
+
+@tailwind components;
+
+@layer tailwind-utilities {
+  @tailwind utilities;
+}
+
+/* Custom adjustments for DataTable inside our specific design */
+.p-datatable-sm .p-datatable-header,
+.p-datatable-sm .p-datatable-thead > tr > th,
+.p-datatable-sm .p-datatable-tbody > tr > td,
+.p-datatable-sm .p-datatable-footer {
+    @apply border-gray-100 dark:border-gray-700 bg-transparent;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+    @apply text-gray-500 dark:text-gray-400 font-semibold uppercase tracking-wider text-xs bg-gray-50/50 dark:bg-gray-800/50;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+    @apply text-gray-700 dark:text-gray-300 transition-colors duration-200;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+    @apply bg-gray-50 dark:bg-gray-700/50;
+}
+
+.p-paginator {
+    @apply bg-transparent border-t border-gray-100 dark:border-gray-700 pt-4 pb-2;
+}
