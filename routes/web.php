@@ -36,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/family/join', [FamilyController::class, 'join'])->name('family.join')->middleware('throttle:15,1');
     Route::post('/family/invite', [FamilyController::class, 'generateInvite'])->name('family.invite')->middleware('throttle:5,1');
     Route::delete('/family/member/{user}', [FamilyController::class, 'removeMember'])->name('family.removeMember');
+    Route::delete('/family/{family}', [FamilyController::class, 'destroy'])->name('family.destroy');
 
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::get('/transactions/export', [TransactionController::class, 'export'])->name('transactions.export')->middleware('throttle:10,1');

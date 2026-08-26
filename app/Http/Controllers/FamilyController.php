@@ -162,4 +162,38 @@ class FamilyController extends Controller
 
         return back();
     }
+
+    public function destroy(Request $request, Family $family)
+    {
+        $user = $request->user();
+
+        if ($family->created_by !== $user->id) {
+            return back()->withErrors(['error' => 'Apenas o criador pode excluir a família.']);
+        }
+
+        $request->validate([
+            'confirm_name' => 'required|string',
+        ]);
+
+        if ($request->confirm_name !== $family->name) {
+            return back()->withErrors(['confirm_name' => 'O nome da família não confere.']);
+        }
+
+        // Clean up related data that don't have cascade on delete
+        $family->transactions()->delete();
+        $family->invites()->delete();
+        $family->members()->detach();
+
+        $family->delete();
+
+        // If the active session was this family, switch back to personal
+        if (session('active_family_id') == $family->id) {
+            session([
+                'active_profile_type' => 'personal',
+                'active_family_id' => null,
+            ]);
+        }
+
+        return redirect()->route('profiles.index')->with('message', 'Família excluída com sucesso.');
+    }
 }

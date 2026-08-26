@@ -65,6 +65,24 @@ const updateName = () => {
     formName.put(route('family.update', props.family.id));
 };
 
+const confirmDeleteFamilyModalOpen = ref(false);
+const deleteFamilyForm = useForm({
+    confirm_name: ''
+});
+
+const confirmDeleteFamily = () => {
+    confirmDeleteFamilyModalOpen.value = true;
+};
+
+const executeDeleteFamily = () => {
+    deleteFamilyForm.delete(route('family.destroy', props.family.id), {
+        onSuccess: () => {
+            confirmDeleteFamilyModalOpen.value = false;
+            deleteFamilyForm.reset();
+        }
+    });
+};
+
 const confirmMemberModalOpen = ref(false);
 const memberToRemove = ref(null);
 
@@ -244,6 +262,22 @@ const copyToClipboard = (token) => {
                             </ul>
                         </div>
                     </div>
+
+                    <!-- Delete Family -->
+                    <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg dark:bg-gray-800 mt-6" v-if="family.created_by === currentUser.id">
+                        <section class="max-w-xl">
+                            <header>
+                                <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">Excluir Família</h2>
+                                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+                                    Uma vez que a família for excluída, todos os recursos e dados (lançamentos, cartões, metas, etc.) associados a ela serão apagados permanentemente. Esta ação não pode ser desfeita.
+                                </p>
+                            </header>
+
+                            <DangerButton @click="confirmDeleteFamily" class="mt-6">
+                                Excluir Família
+                            </DangerButton>
+                        </section>
+                    </div>
                 </div>
 
             </div>
@@ -269,6 +303,50 @@ const copyToClipboard = (token) => {
                     </button>
                     <DangerButton :disabled="inviteForm.processing" @click="executeRemoveMember">
                         Confirmar
+                    </DangerButton>
+                </div>
+            </div>
+        </Modal>
+
+        <!-- Delete Family Modal -->
+        <Modal :show="confirmDeleteFamilyModalOpen" @close="confirmDeleteFamilyModalOpen = false" maxWidth="md">
+            <div class="p-6">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="flex-shrink-0 w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center text-rose-600">
+                        <i class="pi pi-trash text-xl"></i>
+                    </div>
+                    <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
+                        Excluir Família
+                    </h2>
+                </div>
+                
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                    Tem certeza que deseja excluir esta família? Todos os dados vinculados a ela serão permanentemente removidos.
+                </p>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 font-bold">
+                    Para confirmar, digite o nome da família (<span class="text-gray-900 dark:text-gray-100 select-all">{{ family?.name }}</span>):
+                </p>
+
+                <div class="mt-4">
+                    <TextInput
+                        type="text"
+                        class="mt-1 block w-full"
+                        v-model="deleteFamilyForm.confirm_name"
+                        placeholder="Nome da Família"
+                        @keyup.enter="executeDeleteFamily"
+                    />
+                    <InputError class="mt-2" :message="deleteFamilyForm.errors.confirm_name" />
+                </div>
+
+                <div class="mt-6 flex justify-end gap-3">
+                    <button type="button" @click="confirmDeleteFamilyModalOpen = false" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-25 transition ease-in-out duration-150">
+                        Cancelar
+                    </button>
+                    <DangerButton 
+                        :disabled="deleteFamilyForm.processing || deleteFamilyForm.confirm_name !== family?.name" 
+                        @click="executeDeleteFamily"
+                    >
+                        Excluir Permanentemente
                     </DangerButton>
                 </div>
             </div>
