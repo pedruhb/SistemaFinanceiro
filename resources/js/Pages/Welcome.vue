@@ -14,7 +14,14 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Bem-vindo ao Sistema Financeiro Familiar" />
+    <Head>
+        <title>Bem-vindo ao Sistema Financeiro Familiar</title>
+        <meta name="description" content="O Sistema Financeiro ajuda você a registrar gastos, acompanhar receitas e ter uma visão clara da saúde financeira da sua casa. Simples, rápido e colaborativo." />
+        <meta property="og:title" content="Sistema Financeiro Familiar - Controle de Gastos" />
+        <meta property="og:description" content="Controle as finanças da sua família em um só lugar. Registre lançamentos e acompanhe a evolução financeira." />
+        <meta property="og:image" content="/favicon.ico" />
+        <meta name="twitter:card" content="summary_large_image" />
+    </Head>
 
     <div class="min-h-screen bg-gray-50 dark:bg-gray-900 selection:bg-emerald-500 selection:text-white">
         <!-- Navigation -->

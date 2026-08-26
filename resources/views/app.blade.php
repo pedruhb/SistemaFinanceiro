@@ -3,6 +3,26 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <!-- SEO Básicos -->
+        <meta name="description" content="Um gerenciador financeiro completo, moderno e inteligente para controle de gastos pessoais e familiares.">
+        <meta name="keywords" content="finanças, gestão financeira, controle de gastos, finanças familiares, planejamento financeiro">
+        <meta name="author" content="Sistema Financeiro">
+        <meta name="robots" content="index, follow">
+
+        <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ url('/') }}">
+        <meta property="og:title" content="{{ config('app.name', 'Laravel') }} - Controle de Finanças">
+        <meta property="og:description" content="Controle suas finanças pessoais e familiares de forma inteligente. Orçamentos, cartões de crédito e metas em um só lugar.">
+        <meta property="og:image" content="{{ asset('favicon.ico') }}">
+
+        <!-- Twitter Cards -->
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:url" content="{{ url('/') }}">
+        <meta name="twitter:title" content="{{ config('app.name', 'Laravel') }} - Controle de Finanças">
+        <meta name="twitter:description" content="Controle suas finanças pessoais e familiares de forma inteligente. Orçamentos, cartões de crédito e metas em um só lugar.">
+        <meta name="twitter:image" content="{{ asset('favicon.ico') }}">
 
         <title inertia>{{ config('app.name', 'Laravel') }}</title>
 
