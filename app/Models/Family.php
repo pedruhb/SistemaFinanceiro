@@ -29,4 +29,11 @@ class Family extends Model
     {
         return $this->hasMany(FamilyInvite::class);
     }
+
+    protected function casts(): array
+    {
+        return [
+            'created_by' => 'integer',
+        ];
+    }
 }
